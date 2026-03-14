@@ -1,0 +1,14 @@
+1.To allocate an interactive gpu session:
+salloc -p gpu -w cheetah01 --time=4-00:00:00 --nodes=1 --mem=200G --cpus-per-task 20 --gres=gpu:4
+srun --pty bash -i -l
+
+2.To see the status of all GPU node:
+sinfo
+
+3.To see the configuration of each GPU node:
+scontrol show node lotus
+
+
+To activate (in any session or SLURM job script):
+module load miniforge/25.3.1-py3.12 cuda/12.8.1
+conda activate /u/xjj5ys/triton_learning/.venv
